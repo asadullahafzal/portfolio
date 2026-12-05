@@ -4,6 +4,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/motion/Reveal";
 import Spotlight from "@/components/motion/Spotlight";
 import { ArrowUpRightIcon, GitHubIcon } from "@/components/ui/Icons";
+import InProgressBadge from "@/components/ui/InProgressBadge";
 import { ArrowRight } from "lucide-react";
 import ProjectPreview from "./ProjectPreview";
 
@@ -44,7 +45,10 @@ export default function Projects() {
                     <p className="font-mono text-xs text-faint">
                       {String(i + 1).padStart(2, "0")} · {p.role}
                     </p>
-                    <h3 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{p.name}</h3>
+                    <h3 className="mt-3 flex flex-wrap items-center gap-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+                      {p.name}
+                      {p.inProgress && <InProgressBadge />}
+                    </h3>
                     <p className="mt-2 text-accent">{p.tagline}</p>
                     <p className="mt-5 leading-relaxed text-muted">{p.description}</p>
                     <ul className="mt-6 space-y-2.5 text-[0.95rem] text-muted">
@@ -68,7 +72,7 @@ export default function Projects() {
                       </Link>
                       {p.url && !p.offline && (
                         <a href={p.url} target="_blank" rel="noopener" className="btn btn-ghost">
-                          Visit {hostname(p.url)} <ArrowUpRightIcon width={16} height={16} />
+                          {p.inProgress ? "See the progress" : `Visit ${hostname(p.url)}`} <ArrowUpRightIcon width={16} height={16} />
                         </a>
                       )}
                     </div>

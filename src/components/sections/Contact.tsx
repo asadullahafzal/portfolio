@@ -2,7 +2,7 @@ import { profile } from "@/data/profile";
 import Reveal from "@/components/motion/Reveal";
 import SplitHeading from "@/components/motion/SplitHeading";
 import AskAIButton from "@/components/chat/AskAIButton";
-import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/Icons";
+import { DownloadIcon, GitHubIcon, InstagramIcon, LinkedInIcon, LinktreeIcon, MailIcon } from "@/components/ui/Icons";
 import ContactForm from "./ContactForm";
 
 export default function Contact() {
@@ -10,6 +10,8 @@ export default function Contact() {
     { href: `mailto:${profile.email}`, label: profile.email, Icon: MailIcon },
     { href: profile.socials.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
     { href: profile.socials.github, label: "GitHub", Icon: GitHubIcon },
+    { href: profile.socials.instagram, label: "Instagram", Icon: InstagramIcon },
+    { href: profile.socials.linktree, label: "Linktree", Icon: LinktreeIcon },
   ];
 
   return (

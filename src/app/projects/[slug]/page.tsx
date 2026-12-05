@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { featuredProjects, profile, site } from "@/data/profile";
 import ProjectPreview from "@/components/sections/ProjectPreview";
+import InProgressBadge from "@/components/ui/InProgressBadge";
 import Reveal from "@/components/motion/Reveal";
 import SplitHeading from "@/components/motion/SplitHeading";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
@@ -107,6 +108,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <p className="eyebrow mb-4">
               Case study <span className="text-faint">· {project.role}</span>
             </p>
+            {project.inProgress && (
+              <div className="mb-4">
+                <InProgressBadge />
+              </div>
+            )}
           </Reveal>
           <SplitHeading as="h1" className="font-display text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl">
             {project.name}
@@ -117,7 +123,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <div className="mt-8 flex flex-wrap gap-3">
               {live && (
                 <a href={project.url} target="_blank" rel="noopener" className="btn btn-primary">
-                  Visit {new URL(project.url!).hostname} <ArrowUpRightIcon width={16} height={16} />
+                  {project.inProgress ? "See the progress" : `Visit ${new URL(project.url!).hostname}`} <ArrowUpRightIcon width={16} height={16} />
                 </a>
               )}
               <Link href="/#projects" className="btn btn-ghost">

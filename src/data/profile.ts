@@ -24,6 +24,8 @@ export const profile = {
   socials: {
     linkedin: "https://www.linkedin.com/in/asadullah-afzal-4450261ba",
     github: "https://github.com/asadullahafzal",
+    instagram: "https://www.instagram.com/malyk_asadullah",
+    linktree: "https://linktr.ee/asadullahafzal",
   },
 };
 
@@ -142,6 +144,8 @@ export type Project = {
   image?: string;
   /** Site temporarily down: hides the "Visit" link but keeps the project */
   offline?: boolean;
+  /** Still being built: shows an "In progress" badge and labels the link as a preview */
+  inProgress?: boolean;
   /** Which designed preview to show when there's no screenshot */
   preview?: "queries" | "generator" | "coaching";
   /** Long-form content for the /projects/[slug] case-study page */
@@ -198,6 +202,8 @@ export const featuredProjects: Project[] = [
     slug: "callsense",
     name: "CallSense",
     tagline: "Real-time AI coaching for sales calls",
+    url: "https://callsense.asadullahafzal.com",
+    inProgress: true,
     role: "Final year project · team of 3",
     description:
       "A web app that listens to both sides of a live sales call, reads the customer's emotion and objections, and suggests what the agent could say next, grounded in the company's own sales playbook. Design and SRS defended; build in progress.",

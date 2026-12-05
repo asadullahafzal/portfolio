@@ -71,7 +71,8 @@ const personJsonLd = {
   worksFor: { "@type": "Organization", name: "Dollar Tech", url: "https://thedollartech.tech" },
   alumniOf: { "@type": "CollegeOrUniversity", name: education.schoolFull },
   knowsAbout: skillGroups.flatMap((g) => g.skills),
-  sameAs: [profile.socials.linkedin, profile.socials.github],
+  // Every profile that is this person, so Google can join them into one entity
+  sameAs: Object.values(profile.socials),
 };
 
 const websiteJsonLd = {

@@ -28,6 +28,20 @@ export const LinkedInIcon = (props: IconProps) => (
   </svg>
 );
 
+export const InstagramIcon = (props: IconProps) => (
+  <svg {...base(props)}>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+  </svg>
+);
+
+export const LinktreeIcon = (props: IconProps) => (
+  <svg {...base(props)} fill="currentColor" stroke="none">
+    <path d="m13.736 5.853 4.005-4.117 2.325 2.381-4.201 4.005h5.909v3.305h-5.937l4.229 4.108-2.325 2.334L12 12.099l-5.74 5.769-2.325-2.325 4.229-4.108H2.226V8.122h5.909L3.934 4.117l2.325-2.381 4.005 4.117V0h3.472zm-3.473 10.306h3.473V24h-3.473z" />
+  </svg>
+);
+
 export const MailIcon = (props: IconProps) => (
   <svg {...base(props)}>
     <rect x="3" y="5" width="18" height="14" rx="2" />

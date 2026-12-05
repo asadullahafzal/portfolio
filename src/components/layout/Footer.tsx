@@ -1,5 +1,5 @@
 import { profile } from "@/data/profile";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/Icons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon, LinktreeIcon, MailIcon } from "@/components/ui/Icons";
 
 export default function Footer() {
   return (
@@ -37,6 +37,12 @@ export default function Footer() {
           </a>
           <a href={profile.socials.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" className="transition hover:text-accent">
             <LinkedInIcon />
+          </a>
+          <a href={profile.socials.instagram} target="_blank" rel="noopener me" aria-label="Instagram" className="transition hover:text-accent">
+            <InstagramIcon />
+          </a>
+          <a href={profile.socials.linktree} target="_blank" rel="noopener me" aria-label="Linktree" className="transition hover:text-accent">
+            <LinktreeIcon />
           </a>
           <a href={`mailto:${profile.email}`} aria-label="Email" className="transition hover:text-accent">
             <MailIcon />
