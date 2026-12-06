@@ -8,6 +8,8 @@ export const site = {
   title: "Asadullah Afzal — Full-Stack Engineer, SEO Expert & AI Educator",
   description:
     "Full-stack engineer and SEO expert building live products that ship, rank and scale — from a real-time ad network serving 40M+ verified impressions a month to AI education for 200+ learners.",
+  /** Google Analytics 4 measurement ID (public; it appears in every page's HTML anyway) */
+  gaMeasurementId: "G-JTPJFWWZL6",
 };
 
 export const profile = {
